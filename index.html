@@ -25,13 +25,53 @@
             padding-top: 70px;
         }
         
+        /* Pantalla de Login */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            color: var(--text-color);
+            max-width: 400px;
+            width: 90%;
+        }
+        .login-box h2 {
+            margin-bottom: 20px;
+            border-left: none;
+            padding-left: 0;
+        }
+        .btn-google {
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .btn-google:hover { background-color: #357ae8; }
+
         /* Barra Superior / Header */
         header {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
+            top: 0; left: 0; right: 0; height: 60px;
             background-color: var(--primary-color);
             color: white;
             display: flex;
@@ -41,422 +81,343 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             z-index: 100;
         }
-        header h1 {
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
+        header h1 { font-size: 1.4rem; font-weight: 600; }
+        .header-actions { display: flex; align-items: center; gap: 15px; }
         .config-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: transform 0.2s;
+            background: none; border: none; color: white;
+            font-size: 1.5rem; cursor: pointer; transition: transform 0.2s;
         }
-        .config-btn:hover {
-            transform: rotate(45deg);
+        .config-btn:hover { transform: rotate(45deg); }
+        .logout-btn {
+            background-color: transparent; border: 1px solid white;
+            color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer;
         }
+        .logout-btn:hover { background-color: rgba(255,255,255,0.1); }
 
         /* Contenedor Principal */
-        .container {
-            max-width: 1100px;
-            margin: 20px auto;
-            padding: 20px;
-        }
+        #main-app { display: none; }
+        .container { max-width: 1100px; margin: 20px auto; padding: 20px; }
 
         /* Sistema de Pestañas */
         .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
+            display: flex; gap: 10px; margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color); padding-bottom: 10px;
         }
         .tab {
-            padding: 10px 25px;
-            cursor: pointer;
-            background: #e4e7eb;
-            border: none;
-            font-weight: 600;
-            border-radius: 6px;
-            color: #636e72;
-            transition: all 0.2s;
+            padding: 10px 25px; cursor: pointer; background: #e4e7eb;
+            border: none; font-weight: 600; border-radius: 6px; color: #636e72;
         }
-        .tab.active {
-            background: var(--secondary-color);
-            color: white;
-        }
+        .tab.active { background: var(--secondary-color); color: white; }
 
         /* Vistas/Secciones */
         .view { display: none; }
         .view.active { display: block; }
 
         /* Tarjetas y Formularios */
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-        }
-        h2 {
-            margin-bottom: 20px;
-            font-size: 1.3rem;
-            color: var(--primary-color);
-            border-left: 4px solid var(--secondary-color);
-            padding-left: 10px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-            position: relative;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            outline: none;
-            font-size: 0.95rem;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--secondary-color);
-        }
+        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        h2 { margin-bottom: 20px; font-size: 1.3rem; color: var(--primary-color); border-left: 4px solid var(--secondary-color); padding-left: 10px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; position: relative; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--secondary-color); }
 
         /* Botones */
-        button.btn {
-            background-color: var(--secondary-color);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: background 0.2s;
-        }
+        button.btn { background-color: var(--secondary-color); color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 6px; font-weight: 600; }
         button.btn:hover { background-color: #117a65; }
         button.btn-danger { background-color: var(--danger-color); }
-        button.btn-danger:hover { background-color: #922b21; }
 
         /* Tablas */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            background: white;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-        }
-        th {
-            background-color: var(--primary-color);
-            color: white;
-            font-weight: 600;
-        }
-        tr:hover { background-color: #fcfcfc; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 6px; overflow: hidden; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background-color: var(--primary-color); color: white; font-weight: 600; }
 
-        /* Buscadores avanzados con sugerencias flotantes */
+        /* Buscadores */
         .search-results {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: white;
-            border: 1px solid var(--border-color);
-            border-top: none;
-            z-index: 10;
-            max-height: 200px;
-            overflow-y: auto;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-radius: 0 0 6px 6px;
-            display: none;
+            position: absolute; top: 100%; left: 0; right: 0; background: white;
+            border: 1px solid var(--border-color); z-index: 10; max-height: 200px;
+            overflow-y: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none;
         }
-        .search-item {
-            padding: 10px;
-            cursor: pointer;
-            border-bottom: 1px solid var(--background);
-        }
-        .search-item:hover {
-            background-color: #f1f2f6;
-        }
+        .search-item { padding: 10px; cursor: pointer; border-bottom: 1px solid var(--background); }
+        .search-item:hover { background-color: #f1f2f6; }
 
-        /* Modal de Configuración */
+        /* Modal Config */
         .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 200;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 200;
         }
         .modal-overlay.active { display: flex; }
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 700px;
-            max-height: 85vh;
-            overflow-y: auto;
-            position: relative;
-        }
-        .close-modal {
-            position: absolute;
-            top: 15px; right: 15px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            background: none;
-            border: none;
-            color: #aaa;
-        }
+        .modal-content { background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 700px; max-height: 85vh; overflow-y: auto; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; cursor: pointer; background: none; border: none; color: #aaa; }
+        .logo-preview { max-width: 150px; max-height: 80px; object-fit: contain; margin-top: 10px; display: none; border: 1px solid var(--border-color); padding: 5px; }
 
-        /* Vista previa del logo */
-        .logo-preview {
-            max-width: 150px;
-            max-height: 80px;
-            object-fit: contain;
-            margin-top: 10px;
-            display: none;
-            border: 1px solid var(--border-color);
-            padding: 5px;
-            border-radius: 4px;
-        }
-
-        /* Estructura del Presupuesto Final */
-        .presupuesto-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-        .presupuesto-logo-container img {
-            max-width: 180px;
-            max-height: 90px;
-            object-fit: contain;
-        }
-        .totales-box {
-            text-align: right;
-            margin-top: 20px;
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
-        .totales-box span { font-weight: 600; }
-        .notas-output {
-            margin-top: 30px;
-            padding: 15px;
-            background: #f1f2f6;
-            border-left: 4px solid var(--primary-color);
-            border-radius: 4px;
-            font-size: 0.9rem;
-            white-space: pre-line;
-        }
+        /* Estructura Presupuesto */
+        .presupuesto-header { display: flex; justify-content: space-between; border-bottom: 2px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 20px; }
+        .presupuesto-logo-container img { max-width: 180px; max-height: 90px; object-fit: contain; }
+        .totales-box { text-align: right; margin-top: 20px; font-size: 1.1rem; line-height: 1.6; }
+        .notas-output { margin-top: 30px; padding: 15px; background: #f1f2f6; border-left: 4px solid var(--primary-color); border-radius: 4px; white-space: pre-line; }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Generador de Presupuestos Inteligente</h1>
-        <button class="config-btn" onclick="toggleConfig(true)">⚙️</button>
-    </header>
-
-    <div class="container">
-        <div class="tabs">
-            <button class="tab active" onclick="switchView('clientes')">Clientes</button>
-            <button class="tab" onclick="switchView('inventario')">Inventario</button>
-            <button class="tab" onclick="switchView('presupuestos')">Crear Presupuesto</button>
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>Bienvenido</h2>
+            <p style="margin-bottom: 20px; color: #666;">Inicia sesión para gestionar tus clientes y presupuestos.</p>
+            <button class="btn-google" onclick="window.loginUser()">
+                <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Acceder con Google
+            </button>
         </div>
+    </div>
 
-        <div id="view-clientes" class="view active">
-            <div class="card">
-                <h2>Registrar Nuevo Cliente</h2>
-                <form id="formCliente" onsubmit="addCliente(event)">
+    <div id="main-app">
+        <header>
+            <h1>Generador de Presupuestos Inteligente</h1>
+            <div class="header-actions">
+                <span id="userNameDisplay" style="font-size: 0.9rem; font-weight: bold;"></span>
+                <button class="config-btn" onclick="window.toggleConfig(true)">⚙️</button>
+                <button class="logout-btn" onclick="window.logoutUser()">Salir</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" onclick="window.switchView('clientes', this)">Clientes</button>
+                <button class="tab" onclick="window.switchView('inventario', this)">Inventario</button>
+                <button class="tab" onclick="window.switchView('presupuestos', this)">Crear Presupuesto</button>
+            </div>
+
+            <div id="view-clientes" class="view active">
+                <div class="card">
+                    <h2>Registrar Nuevo Cliente</h2>
+                    <form id="formCliente" onsubmit="window.addCliente(event)">
+                        <div class="grid-2">
+                            <div class="form-group"><label>NIT / Identificación</label><input type="text" id="cliNit" required></div>
+                            <div class="form-group"><label>Nombre Completo</label><input type="text" id="cliNombre" required></div>
+                            <div class="form-group"><label>Dirección</label><input type="text" id="cliDir"></div>
+                            <div class="form-group"><label>Código Postal</label><input type="text" id="cliPostal"></div>
+                            <div class="form-group"><label>Ciudad</label><input type="text" id="cliCiudad"></div>
+                            <div class="form-group"><label>Teléfono</label><input type="text" id="cliTel"></div>
+                            <div class="form-group"><label>Email</label><input type="email" id="cliEmail"></div>
+                        </div>
+                        <button type="submit" class="btn">Guardar Cliente</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h2>Base de Datos de Clientes</h2>
+                    <table id="tableClientes">
+                        <thead><tr><th>NIT</th><th>Nombre</th><th>Ciudad</th><th>Teléfono</th><th>Email</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-inventario" class="view">
+                <div class="card">
+                    <h2>Añadir Artículo al Inventario</h2>
+                    <form id="formInventario" onsubmit="window.addInventario(event)">
+                        <div class="grid-2">
+                            <div class="form-group"><label>Código EAN / Barras</label><input type="text" id="invEan" required placeholder="Ej: 7701234567890"></div>
+                            <div class="form-group"><label>Descripción del Artículo</label><input type="text" id="invNombre" required></div>
+                            <div class="form-group"><label>Precio Unitario ($)</label><input type="number" id="invPrecio" min="0" step="0.01" required></div>
+                        </div>
+                        <button type="submit" class="btn">Registrar Producto</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h2>Inventario de Productos</h2>
+                    <table id="tableInventario">
+                        <thead><tr><th>Código EAN</th><th>Descripción</th><th>Precio</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-presupuestos" class="view">
+                <div class="card">
+                    <h2>Buscador Global para el Presupuesto</h2>
                     <div class="grid-2">
-                        <div class="form-group"><label>NIT / Identificación</label><input type="text" id="cliNit" required></div>
-                        <div class="form-group"><label>Nombre Completo</label><input type="text" id="cliNombre" required></div>
-                        <div class="form-group"><label>Dirección</label><input type="text" id="cliDir"></div>
-                        <div class="form-group"><label>Código Postal</label><input type="text" id="cliPostal"></div>
-                        <div class="form-group"><label>Ciudad</label><input type="text" id="cliCiudad"></div>
-                        <div class="form-group"><label>Teléfono</label><input type="text" id="cliTel"></div>
-                        <div class="form-group"><label>Email</label><input type="email" id="cliEmail"></div>
+                        <div class="form-group">
+                            <label>🔍 Buscar y Asignar Cliente (Nombre o NIT)</label>
+                            <input type="text" id="searchCliente" oninput="window.liveSearchCliente(this.value)" placeholder="Escribe para buscar...">
+                            <div id="resCliente" class="search-results"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>🔍 Buscar e Incluir Artículo (Nombre o EAN)</label>
+                            <input type="text" id="searchArticulo" oninput="window.liveSearchArticulo(this.value)" placeholder="Escribe para añadir...">
+                            <div id="resArticulo" class="search-results"></div>
+                        </div>
                     </div>
-                    <button type="submit" class="btn">Guardar Cliente</button>
-                </form>
-            </div>
-            <div class="card">
-                <h2>Base de Datos de Clientes</h2>
-                <table id="tableClientes">
-                    <thead><tr><th>NIT</th><th>Nombre</th><th>Ciudad</th><th>Teléfono</th><th>Email</th></tr></thead>
-                    <tbody></tbody>
-                </table>
+                </div>
+
+                <div class="card" id="documentoPresupuesto">
+                    <div class="presupuesto-header">
+                        <div id="docEmpresaDatos">
+                            <h3 id="lblEmpresaNombre">Nuestra Empresa S.A.S.</h3>
+                            <p id="lblEmpresaNit">NIT: -</p>
+                            <p id="lblEmpresaContacto">Ciudad | Tel | Email</p>
+                        </div>
+                        <div class="presupuesto-logo-container">
+                            <img id="docEmpresaLogo" src="" alt="Logo corporativo" style="display:none;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Datos del Cliente</h4>
+                        <div id="docClienteDatos">
+                            <p><strong>Señor(es):</strong> <span id="pDocCliNombre">Seleccione un cliente del buscador</span></p>
+                            <p><strong>NIT:</strong> <span id="pDocCliNit">-</span></p>
+                            <p><strong>Ubicación:</strong> <span id="pDocCliUbi">-</span></p>
+                            <p><strong>Contacto:</strong> <span id="pDocCliContacto">-</span></p>
+                        </div>
+                    </div>
+
+                    <table id="tableItemsPresupuesto">
+                        <thead><tr><th>EAN</th><th>Descripción</th><th>Precio Unitario</th><th>Acciones</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+
+                    <div class="totales-box">
+                        <p>Subtotal: $<span id="valSubtotal">0.00</span></p>
+                        <p>IVA (19%): $<span id="valIva">0.00</span></p>
+                        <p style="font-size: 1.3rem; color: var(--primary-color);"><strong>Total General: $<span id="valTotal">0.00</span></strong></p>
+                    </div>
+
+                    <div class="notas-output" id="valNotas">
+                        <strong>Términos, Condiciones y Garantías:</strong><br>
+                        Establece las políticas corporativas en la sección de configuración.
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div id="view-inventario" class="view">
-            <div class="card">
-                <h2>Añadir Artículo al Inventario</h2>
-                <form id="formInventario" onsubmit="addInventario(event)">
+        <div id="configModal" class="modal-overlay">
+            <div class="modal-content">
+                <button class="close-modal" onclick="window.toggleConfig(false)">✕</button>
+                <h2>Configuración de Datos de la Empresa</h2>
+                <form id="formEmpresa" onsubmit="window.saveConfig(event)">
                     <div class="grid-2">
-                        <div class="form-group"><label>Código EAN / Barras</label><input type="text" id="invEan" required placeholder="Ej: 7701234567890"></div>
-                        <div class="form-group"><label>Descripción del Artículo</label><input type="text" id="invNombre" required></div>
-                        <div class="form-group"><label>Precio Unitario ($)</label><input type="number" id="invPrecio" min="0" step="0.01" required></div>
+                        <div class="form-group"><label>NIT de la Empresa</label><input type="text" id="empNit"></div>
+                        <div class="form-group"><label>Razón Social / Nombre</label><input type="text" id="empNombre"></div>
+                        <div class="form-group"><label>Dirección</label><input type="text" id="empDir"></div>
+                        <div class="form-group"><label>Código Postal</label><input type="text" id="empPostal"></div>
+                        <div class="form-group"><label>Ciudad</label><input type="text" id="empCiudad"></div>
+                        <div class="form-group"><label>Teléfono</label><input type="text" id="empTel"></div>
+                        <div class="form-group"><label>Email Corporativo</label><input type="email" id="empEmail"></div>
                     </div>
-                    <button type="submit" class="btn">Registrar Producto</button>
+                    <div class="form-group">
+                        <label>Logo Corporativo</label>
+                        <input type="file" id="empLogo" accept="image/*" onchange="window.processLogo(this)">
+                        <img id="imgPreview" class="logo-preview" src="" alt="Vista previa">
+                    </div>
+                    <div class="form-group">
+                        <label>Cláusulas Corporativas (Garantía, Exclusiones)</label>
+                        <textarea id="empNotas" rows="5" placeholder="Escribe aquí las condiciones..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Guardar Configuración</button>
                 </form>
-            </div>
-            <div class="card">
-                <h2>Inventario de Productos</h2>
-                <table id="tableInventario">
-                    <thead><tr><th>Código EAN</th><th>Descripción</th><th>Precio</th></tr></thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-
-        <div id="view-presupuestos" class="view">
-            <div class="card">
-                <h2>Buscador Global para el Presupuesto</h2>
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label>🔍 Buscar y Asignar Cliente (Nombre o NIT)</label>
-                        <input type="text" id="searchCliente" oninput="liveSearchCliente(this.value)" placeholder="Escribe para buscar...">
-                        <div id="resCliente" class="search-results"></div>
-                    </div>
-                    <div class="form-group">
-                        <label>🔍 Buscar e Incluir Artículo (Nombre o EAN)</label>
-                        <input type="text" id="searchArticulo" oninput="liveSearchArticulo(this.value)" placeholder="Escribe para añadir...">
-                        <div id="resArticulo" class="search-results"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" id="documentoPresupuesto">
-                <div class="presupuesto-header">
-                    <div id="docEmpresaDatos">
-                        <h3 id="lblEmpresaNombre">Nuestra Empresa S.A.S.</h3>
-                        <p id="lblEmpresaNit">NIT: -</p>
-                        <p id="lblEmpresaContacto">Ciudad | Tel | Email</p>
-                    </div>
-                    <div class="presupuesto-logo-container">
-                        <img id="docEmpresaLogo" src="" alt="Logo corporativo">
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 20px;">
-                    <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Datos del Cliente</h4>
-                    <div id="docClienteDatos">
-                        <p><strong>Señor(es):</strong> <span id="pDocCliNombre">Seleccione un cliente del buscador</span></p>
-                        <p><strong>NIT:</strong> <span id="pDocCliNit">-</span></p>
-                        <p><strong>Ubicación:</strong> <span id="pDocCliUbi">-</span></p>
-                        <p><strong>Contacto:</strong> <span id="pDocCliContacto">-</span></p>
-                    </div>
-                </div>
-
-                <table id="tableItemsPresupuesto">
-                    <thead><tr><th>EAN</th><th>Descripción</th><th>Precio Unitario</th><th>Acciones</th></tr></thead>
-                    <tbody></tbody>
-                </table>
-
-                <div class="totales-box">
-                    <p>Subtotal: $<span id="valSubtotal">0.00</span></p>
-                    <p>IVA (19%): $<span id="valIva">0.00</span></p>
-                    <p style="font-size: 1.3rem; color: var(--primary-color);"><strong>Total General: $<span id="valTotal">0.00</span></strong></p>
-                </div>
-
-                <div class="notas-output" id="valNotas">
-                    <strong>Términos, Condiciones y Garantías:</strong><br>
-                    Establece las políticas corporativas en la sección de configuración (ícono superior derecho).
-                </div>
             </div>
         </div>
     </div>
 
-    <div id="configModal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="close-modal" onclick="toggleConfig(false)">✕</button>
-            <h2>Configuración de Datos de la Empresa</h2>
-            <form id="formEmpresa" onsubmit="saveConfig(event)">
-                <div class="grid-2">
-                    <div class="form-group"><label>NIT de la Empresa</label><input type="text" id="empNit"></div>
-                    <div class="form-group"><label>Razón Social / Nombre</label><input type="text" id="empNombre"></div>
-                    <div class="form-group"><label>Dirección</label><input type="text" id="empDir"></div>
-                    <div class="form-group"><label>Código Postal</label><input type="text" id="empPostal"></div>
-                    <div class="form-group"><label>Ciudad</label><input type="text" id="empCiudad"></div>
-                    <div class="form-group"><label>Teléfono</label><input type="text" id="empTel"></div>
-                    <div class="form-group"><label>Email Corporativo</label><input type="email" id="empEmail"></div>
-                </div>
-                <div class="form-group">
-                    <label>Logo Corporativo</label>
-                    <input type="file" id="empLogo" accept="image/*" onchange="processLogo(this)">
-                    <img id="imgPreview" class="logo-preview" src="" alt="Vista previa">
-                </div>
-                <div class="form-group">
-                    <label>Cláusulas Corporativas (Tiempo de Garantía, Exclusiones, Notas finales)</label>
-                    <textarea id="empNotas" rows="5" placeholder="Escribe aquí las condiciones de la garantía..."></textarea>
-                </div>
-                <button type="submit" class="btn">Guardar Configuración</button>
-            </form>
-        </div>
-    </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        // Importamos Firestore (Base de datos en la nube de Firebase)
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    <script>
-        // --- BASE DE DATOS LOCALES ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyDRoSMN7yoHPGmkI-q9LvTv2_Uy3xibr84",
+            authDomain: "presupuestos-xd.firebaseapp.com",
+            projectId: "presupuestos-xd",
+            storageBucket: "presupuestos-xd.firebasestorage.app",
+            messagingSenderId: "293824751706",
+            appId: "1:293824751706:web:9a2d2da1c9a5931e319063",
+            measurementId: "G-41YNHL1W75"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUser = null;
         let DB = {
             clientes: [],
             inventario: [],
             empresa: { nit: '', nombre: 'Mi Empresa', dir: '', postal: '', ciudad: '', tel: '', email: '', notas: '', logo: '' }
         };
-
         let itemsPresupuestoActual = [];
-        let clienteSeleccionado = null;
 
-        // --- INICIALIZACIÓN DE LA APP ---
-        window.onload = function() {
-            if (localStorage.getItem('sistema_gestion_db')) {
-                DB = JSON.parse(localStorage.getItem('sistema_gestion_db'));
-            } else {
-                localStorage.setItem('sistema_gestion_db', JSON.stringify(DB));
-            }
-            renderClientes();
-            renderInventario();
-            updateBudgetCompanyDetails();
+        // --- AUTENTICACIÓN ---
+        window.loginUser = () => {
+            signInWithPopup(auth, provider).catch((error) => {
+                console.error("Error al iniciar sesión:", error);
+                alert("Hubo un error al iniciar sesión.");
+            });
         };
 
-        function syncStorage() {
-            localStorage.setItem('sistema_gestion_db', JSON.stringify(DB));
+        window.logoutUser = () => {
+            signOut(auth).catch((error) => console.error("Error al cerrar sesión:", error));
+        };
+
+        // Observador del estado de autenticación
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                document.getElementById('userNameDisplay').innerText = `Hola, ${user.displayName}`;
+                await cargarDatosDesdeFirebase();
+            } else {
+                currentUser = null;
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('main-app').style.display = 'none';
+                DB = { clientes: [], inventario: [], empresa: {} }; // Limpiar datos locales
+            }
+        });
+
+        // --- FIRESTORE (GUARDAR Y CARGAR) ---
+        async function guardarDatosEnFirebase() {
+            if (!currentUser) return;
+            try {
+                // Guardamos todos los datos en un documento único para este usuario, usando su UID
+                await setDoc(doc(db, "usuarios_data", currentUser.uid), DB);
+            } catch (error) {
+                console.error("Error guardando en Firestore:", error);
+                alert("Error al sincronizar datos con la nube.");
+            }
         }
 
-        // --- CAMBIO DE VISTAS ---
-        function switchView(viewId) {
+        async function cargarDatosDesdeFirebase() {
+            try {
+                const docSnap = await getDoc(doc(db, "usuarios_data", currentUser.uid));
+                if (docSnap.exists()) {
+                    DB = docSnap.data();
+                } else {
+                    // Si el usuario es nuevo, creamos su documento en blanco
+                    await guardarDatosEnFirebase();
+                }
+                renderClientes();
+                renderInventario();
+                updateBudgetCompanyDetails();
+            } catch (error) {
+                console.error("Error cargando de Firestore:", error);
+            }
+        }
+
+        // --- LÓGICA DE INTERFAZ (Expuesta a window para el HTML) ---
+        window.switchView = (viewId, element) => {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            
             document.getElementById(`view-${viewId}`).classList.add('active');
-            event.currentTarget.classList.add('active');
-        }
+            element.classList.add('active');
+        };
 
-        function toggleConfig(show) {
+        window.toggleConfig = (show) => {
             const modal = document.getElementById('configModal');
             if(show) {
-                // Rellenar formulario con datos de la empresa guardados
                 document.getElementById('empNit').value = DB.empresa.nit || '';
                 document.getElementById('empNombre').value = DB.empresa.nombre || '';
                 document.getElementById('empDir').value = DB.empresa.dir || '';
@@ -465,7 +426,6 @@
                 document.getElementById('empTel').value = DB.empresa.tel || '';
                 document.getElementById('empEmail').value = DB.empresa.email || '';
                 document.getElementById('empNotas').value = DB.empresa.notas || '';
-                
                 if (DB.empresa.logo) {
                     const preview = document.getElementById('imgPreview');
                     preview.src = DB.empresa.logo;
@@ -475,10 +435,9 @@
             } else {
                 modal.classList.remove('active');
             }
-        }
+        };
 
-        // --- PROCESAMIENTO DEL LOGO (Base64) ---
-        function processLogo(input) {
+        window.processLogo = (input) => {
             const file = input.files[0];
             if (file) {
                 const reader = new FileReader();
@@ -490,26 +449,26 @@
                 };
                 reader.readAsDataURL(file);
             }
-        }
+        };
 
-        // --- GUARDAR CONFIGURACIÓN ---
-        function saveConfig(e) {
+        window.saveConfig = async (e) => {
             e.preventDefault();
-            DB.empresa.nit = document.getElementById('empNit').value;
-            DB.empresa.nombre = document.getElementById('empNombre').value;
-            DB.empresa.dir = document.getElementById('empDir').value;
-            DB.empresa.postal = document.getElementById('empPostal').value;
-            DB.empresa.ciudad = document.getElementById('empCiudad').value;
-            DB.empresa.tel = document.getElementById('empTel').value;
-            DB.empresa.email = document.getElementById('empEmail').value;
-            DB.empresa.notes = document.getElementById('empNotas').value; // Resguardo de variable limpia
-            DB.empresa.notas = document.getElementById('empNotas').value;
-
-            syncStorage();
+            DB.empresa = {
+                nit: document.getElementById('empNit').value,
+                nombre: document.getElementById('empNombre').value,
+                dir: document.getElementById('empDir').value,
+                postal: document.getElementById('empPostal').value,
+                ciudad: document.getElementById('empCiudad').value,
+                tel: document.getElementById('empTel').value,
+                email: document.getElementById('empEmail').value,
+                notas: document.getElementById('empNotas').value,
+                logo: DB.empresa.logo // Mantenemos el logo en Base64
+            };
+            await guardarDatosEnFirebase();
             updateBudgetCompanyDetails();
-            toggleConfig(false);
-            alert("Datos empresariales actualizados con éxito.");
-        }
+            window.toggleConfig(false);
+            alert("Configuración empresarial sincronizada en la nube.");
+        };
 
         function updateBudgetCompanyDetails() {
             document.getElementById('lblEmpresaNombre').innerText = DB.empresa.nombre || 'Mi Empresa';
@@ -523,12 +482,10 @@
             } else {
                 logoImg.style.display = 'none';
             }
-
             document.getElementById('valNotas').innerHTML = `<strong>Términos, Condiciones y Garantías:</strong><br>${DB.empresa.notas || 'Sin observaciones.'}`;
         }
 
-        // --- CONTROL DE CLIENTES ---
-        function addCliente(e) {
+        window.addCliente = async (e) => {
             e.preventDefault();
             const nuevo = {
                 nit: document.getElementById('cliNit').value,
@@ -540,27 +497,20 @@
                 email: document.getElementById('cliEmail').value
             };
             DB.clientes.push(nuevo);
-            syncStorage();
+            await guardarDatosEnFirebase();
             renderClientes();
             e.target.reset();
-        }
+        };
 
         function renderClientes() {
             const tbody = document.querySelector('#tableClientes tbody');
             tbody.innerHTML = '';
             DB.clientes.forEach(c => {
-                tbody.innerHTML += `<tr>
-                    <td>${c.nit}</td>
-                    <td>${c.nombre}</td>
-                    <td>${c.ciudad}</td>
-                    <td>${c.tel}</td>
-                    <td>${c.email}</td>
-                </tr>`;
+                tbody.innerHTML += `<tr><td>${c.nit}</td><td>${c.nombre}</td><td>${c.ciudad}</td><td>${c.tel}</td><td>${c.email}</td></tr>`;
             });
         }
 
-        // --- CONTROL DE INVENTARIO ---
-        function addInventario(e) {
+        window.addInventario = async (e) => {
             e.preventDefault();
             const nuevo = {
                 ean: document.getElementById('invEan').value,
@@ -568,50 +518,34 @@
                 precio: parseFloat(document.getElementById('invPrecio').value)
             };
             DB.inventario.push(nuevo);
-            syncStorage();
+            await guardarDatosEnFirebase();
             renderInventario();
             e.target.reset();
-        }
+        };
 
         function renderInventario() {
             const tbody = document.querySelector('#tableInventario tbody');
             tbody.innerHTML = '';
             DB.inventario.forEach(i => {
-                tbody.innerHTML += `<tr>
-                    <td><code>${i.ean}</code></td>
-                    <td>${i.nombre}</td>
-                    <td>$${i.precio.toFixed(2)}</td>
-                </tr>`;
+                tbody.innerHTML += `<tr><td><code>${i.ean}</code></td><td>${i.nombre}</td><td>$${i.precio.toFixed(2)}</td></tr>`;
             });
         }
 
-        // --- BUSCADORES INTERACTIVOS (LIVE SEARCH) ---
-        function liveSearchCliente(val) {
+        window.liveSearchCliente = (val) => {
             const resBox = document.getElementById('resCliente');
             if(!val) { resBox.style.display = 'none'; return; }
-            
-            const filtrados = DB.clientes.filter(c => 
-                c.nombre.toLowerCase().includes(val.toLowerCase()) || 
-                c.nit.includes(val)
-            );
-
+            const filtrados = DB.clientes.filter(c => c.nombre.toLowerCase().includes(val.toLowerCase()) || c.nit.includes(val));
             if(filtrados.length > 0) {
-                resBox.innerHTML = filtrados.map(c => `
-                    <div class="search-item" onclick="selectCliente('${c.nit}')">
-                        <strong>${c.nombre}</strong> <small>(NIT: ${c.nit})</small>
-                    </div>
-                `).join('');
-                resBox.style.display = 'block';
+                resBox.innerHTML = filtrados.map(c => `<div class="search-item" onclick="window.selectCliente('${c.nit}')"><strong>${c.nombre}</strong> <small>(NIT: ${c.nit})</small></div>`).join('');
             } else {
                 resBox.innerHTML = '<div class="search-item">Ningún cliente coincide</div>';
-                resBox.style.display = 'block';
             }
-        }
+            resBox.style.display = 'block';
+        };
 
-        function selectCliente(nit) {
+        window.selectCliente = (nit) => {
             const cliente = DB.clientes.find(c => c.nit === nit);
             if(cliente) {
-                clienteSeleccionado = cliente;
                 document.getElementById('pDocCliNombre').innerText = cliente.nombre;
                 document.getElementById('pDocCliNit').innerText = cliente.nit;
                 document.getElementById('pDocCliUbi').innerText = `${cliente.dir || '-'}, ${cliente.ciudad || '-'}`;
@@ -619,31 +553,21 @@
             }
             document.getElementById('searchCliente').value = '';
             document.getElementById('resCliente').style.display = 'none';
-        }
+        };
 
-        function liveSearchArticulo(val) {
+        window.liveSearchArticulo = (val) => {
             const resBox = document.getElementById('resArticulo');
             if(!val) { resBox.style.display = 'none'; return; }
-
-            const filtrados = DB.inventario.filter(i => 
-                i.nombre.toLowerCase().includes(val.toLowerCase()) || 
-                i.ean.includes(val)
-            );
-
+            const filtrados = DB.inventario.filter(i => i.nombre.toLowerCase().includes(val.toLowerCase()) || i.ean.includes(val));
             if(filtrados.length > 0) {
-                resBox.innerHTML = filtrados.map(i => `
-                    <div class="search-item" onclick="selectArticulo('${i.ean}')">
-                        <strong>${i.nombre}</strong> <small>(EAN: ${i.ean})</small> — $${i.precio.toFixed(2)}
-                    </div>
-                `).join('');
-                resBox.style.display = 'block';
+                resBox.innerHTML = filtrados.map(i => `<div class="search-item" onclick="window.selectArticulo('${i.ean}')"><strong>${i.nombre}</strong> <small>(EAN: ${i.ean})</small> — $${i.precio.toFixed(2)}</div>`).join('');
             } else {
-                resBox.innerHTML = '<div class="search-item">Ningún artículo en inventario</div>';
-                resBox.style.display = 'block';
+                resBox.innerHTML = '<div class="search-item">Ningún artículo encontrado</div>';
             }
-        }
+            resBox.style.display = 'block';
+        };
 
-        function selectArticulo(ean) {
+        window.selectArticulo = (ean) => {
             const articulo = DB.inventario.find(i => i.ean === ean);
             if(articulo) {
                 itemsPresupuestoActual.push({...articulo});
@@ -652,39 +576,32 @@
             }
             document.getElementById('searchArticulo').value = '';
             document.getElementById('resArticulo').style.display = 'none';
-        }
+        };
 
-        // --- CÁLCULOS DEL PRESUPUESTO ---
         function renderItemsPresupuesto() {
             const tbody = document.querySelector('#tableItemsPresupuesto tbody');
             tbody.innerHTML = '';
             itemsPresupuestoActual.forEach((item, index) => {
-                tbody.innerHTML += `<tr>
-                    <td><code>${item.ean}</code></td>
-                    <td>${item.nombre}</td>
-                    <td>$${item.precio.toFixed(2)}</td>
-                    <td><button class="btn btn-danger" style="padding: 5px 10px;" onclick="removeItemPresupuesto(${index})">Eliminar</button></td>
-                </tr>`;
+                tbody.innerHTML += `<tr><td><code>${item.ean}</code></td><td>${item.nombre}</td><td>$${item.precio.toFixed(2)}</td><td><button class="btn btn-danger" style="padding: 5px 10px;" onclick="window.removeItemPresupuesto(${index})">Eliminar</button></td></tr>`;
             });
         }
 
-        function removeItemPresupuesto(index) {
+        window.removeItemPresupuesto = (index) => {
             itemsPresupuestoActual.splice(index, 1);
             renderItemsPresupuesto();
             calcularCifras();
-        }
+        };
 
         function calcularCifras() {
             const subtotal = itemsPresupuestoActual.reduce((acc, el) => acc + el.precio, 0);
             const iva = subtotal * 0.19;
             const total = subtotal + iva;
-
             document.getElementById('valSubtotal').innerText = subtotal.toFixed(2);
             document.getElementById('valIva').innerText = iva.toFixed(2);
             document.getElementById('valTotal').innerText = total.toFixed(2);
         }
 
-        // Ocultar listas flotantes al hacer clic fuera de ellas
+        // Ocultar listas al hacer clic fuera
         document.addEventListener('click', function(e) {
             if(!e.target.closest('#searchCliente')) document.getElementById('resCliente').style.display = 'none';
             if(!e.target.closest('#searchArticulo')) document.getElementById('resArticulo').style.display = 'none';
