@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión y Presupuestos</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #16a085;
+            --danger-color: #c0392b;
+            --background: #f8f9fa;
+            --text-color: #2d3436;
+            --border-color: #dfe6e9;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--background);
+            color: var(--text-color);
+            padding-top: 70px;
+        }
+        
+        /* Barra Superior / Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        .config-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .config-btn:hover {
+            transform: rotate(45deg);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* Sistema de Pestañas */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .tab {
+            padding: 10px 25px;
+            cursor: pointer;
+            background: #e4e7eb;
+            border: none;
+            font-weight: 600;
+            border-radius: 6px;
+            color: #636e72;
+            transition: all 0.2s;
+        }
+        .tab.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Vistas/Secciones */
+        .view { display: none; }
+        .view.active { display: block; }
+
+        /* Tarjetas y Formularios */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--secondary-color);
+        }
+
+        /* Botones */
+        button.btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+        button.btn:hover { background-color: #117a65; }
+        button.btn-danger { background-color: var(--danger-color); }
+        button.btn-danger:hover { background-color: #922b21; }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover { background-color: #fcfcfc; }
+
+        /* Buscadores avanzados con sugerencias flotantes */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            z-index: 10;
+            max-height: 200px;
+            overflow-y: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 0 0 6px 6px;
+            display: none;
+        }
+        .search-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--background);
+        }
+        .search-item:hover {
+            background-color: #f1f2f6;
+        }
+
+        /* Modal de Configuración */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #aaa;
+        }
+
+        /* Vista previa del logo */
+        .logo-preview {
+            max-width: 150px;
+            max-height: 80px;
+            object-fit: contain;
+            margin-top: 10px;
+            display: none;
+            border: 1px solid var(--border-color);
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        /* Estructura del Presupuesto Final */
+        .presupuesto-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .presupuesto-logo-container img {
+            max-width: 180px;
+            max-height: 90px;
+            object-fit: contain;
+        }
+        .totales-box {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .totales-box span { font-weight: 600; }
+        .notas-output {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f1f2f6;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Generador de Presupuestos Inteligente</h1>
+        <button class="config-btn" onclick="toggleConfig(true)">⚙️</button>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchView('clientes')">Clientes</button>
+            <button class="tab" onclick="switchView('inventario')">Inventario</button>
+            <button class="tab" onclick="switchView('presupuestos')">Crear Presupuesto</button>
+        </div>
+
+        <div id="view-clientes" class="view active">
+            <div class="card">
+                <h2>Registrar Nuevo Cliente</h2>
+                <form id="formCliente" onsubmit="addCliente(event)">
+                    <div class="grid-2">
+                        <div class="form-group"><label>NIT / Identificación</label><input type="text" id="cliNit" required></div>
+                        <div class="form-group"><label>Nombre Completo</label><input type="text" id="cliNombre" required></div>
+                        <div class="form-group"><label>Dirección</label><input type="text" id="cliDir"></div>
+                        <div class="form-group"><label>Código Postal</label><input type="text" id="cliPostal"></div>
+                        <div class="form-group"><label>Ciudad</label><input type="text" id="cliCiudad"></div>
+                        <div class="form-group"><label>Teléfono</label><input type="text" id="cliTel"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="cliEmail"></div>
+                    </div>
+                    <button type="submit" class="btn">Guardar Cliente</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Base de Datos de Clientes</h2>
+                <table id="tableClientes">
+                    <thead><tr><th>NIT</th><th>Nombre</th><th>Ciudad</th><th>Teléfono</th><th>Email</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="view-inventario" class="view">
+            <div class="card">
+                <h2>Añadir Artículo al Inventario</h2>
+                <form id="formInventario" onsubmit="addInventario(event)">
+                    <div class="grid-2">
+                        <div class="form-group"><label>Código EAN / Barras</label><input type="text" id="invEan" required placeholder="Ej: 7701234567890"></div>
+                        <div class="form-group"><label>Descripción del Artículo</label><input type="text" id="invNombre" required></div>
+                        <div class="form-group"><label>Precio Unitario ($)</label><input type="number" id="invPrecio" min="0" step="0.01" required></div>
+                    </div>
+                    <button type="submit" class="btn">Registrar Producto</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Inventario de Productos</h2>
+                <table id="tableInventario">
+                    <thead><tr><th>Código EAN</th><th>Descripción</th><th>Precio</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="view-presupuestos" class="view">
+            <div class="card">
+                <h2>Buscador Global para el Presupuesto</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>🔍 Buscar y Asignar Cliente (Nombre o NIT)</label>
+                        <input type="text" id="searchCliente" oninput="liveSearchCliente(this.value)" placeholder="Escribe para buscar...">
+                        <div id="resCliente" class="search-results"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>🔍 Buscar e Incluir Artículo (Nombre o EAN)</label>
+                        <input type="text" id="searchArticulo" oninput="liveSearchArticulo(this.value)" placeholder="Escribe para añadir...">
+                        <div id="resArticulo" class="search-results"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="documentoPresupuesto">
+                <div class="presupuesto-header">
+                    <div id="docEmpresaDatos">
+                        <h3 id="lblEmpresaNombre">Nuestra Empresa S.A.S.</h3>
+                        <p id="lblEmpresaNit">NIT: -</p>
+                        <p id="lblEmpresaContacto">Ciudad | Tel | Email</p>
+                    </div>
+                    <div class="presupuesto-logo-container">
+                        <img id="docEmpresaLogo" src="" alt="Logo corporativo">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 5px;">Datos del Cliente</h4>
+                    <div id="docClienteDatos">
+                        <p><strong>Señor(es):</strong> <span id="pDocCliNombre">Seleccione un cliente del buscador</span></p>
+                        <p><strong>NIT:</strong> <span id="pDocCliNit">-</span></p>
+                        <p><strong>Ubicación:</strong> <span id="pDocCliUbi">-</span></p>
+                        <p><strong>Contacto:</strong> <span id="pDocCliContacto">-</span></p>
+                    </div>
+                </div>
+
+                <table id="tableItemsPresupuesto">
+                    <thead><tr><th>EAN</th><th>Descripción</th><th>Precio Unitario</th><th>Acciones</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+
+                <div class="totales-box">
+                    <p>Subtotal: $<span id="valSubtotal">0.00</span></p>
+                    <p>IVA (19%): $<span id="valIva">0.00</span></p>
+                    <p style="font-size: 1.3rem; color: var(--primary-color);"><strong>Total General: $<span id="valTotal">0.00</span></strong></p>
+                </div>
+
+                <div class="notas-output" id="valNotas">
+                    <strong>Términos, Condiciones y Garantías:</strong><br>
+                    Establece las políticas corporativas en la sección de configuración (ícono superior derecho).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="configModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="toggleConfig(false)">✕</button>
+            <h2>Configuración de Datos de la Empresa</h2>
+            <form id="formEmpresa" onsubmit="saveConfig(event)">
+                <div class="grid-2">
+                    <div class="form-group"><label>NIT de la Empresa</label><input type="text" id="empNit"></div>
+                    <div class="form-group"><label>Razón Social / Nombre</label><input type="text" id="empNombre"></div>
+                    <div class="form-group"><label>Dirección</label><input type="text" id="empDir"></div>
+                    <div class="form-group"><label>Código Postal</label><input type="text" id="empPostal"></div>
+                    <div class="form-group"><label>Ciudad</label><input type="text" id="empCiudad"></div>
+                    <div class="form-group"><label>Teléfono</label><input type="text" id="empTel"></div>
+                    <div class="form-group"><label>Email Corporativo</label><input type="email" id="empEmail"></div>
+                </div>
+                <div class="form-group">
+                    <label>Logo Corporativo</label>
+                    <input type="file" id="empLogo" accept="image/*" onchange="processLogo(this)">
+                    <img id="imgPreview" class="logo-preview" src="" alt="Vista previa">
+                </div>
+                <div class="form-group">
+                    <label>Cláusulas Corporativas (Tiempo de Garantía, Exclusiones, Notas finales)</label>
+                    <textarea id="empNotas" rows="5" placeholder="Escribe aquí las condiciones de la garantía..."></textarea>
+                </div>
+                <button type="submit" class="btn">Guardar Configuración</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- BASE DE DATOS LOCALES ---
+        let DB = {
+            clientes: [],
+            inventario: [],
+            empresa: { nit: '', nombre: 'Mi Empresa', dir: '', postal: '', ciudad: '', tel: '', email: '', notas: '', logo: '' }
+        };
+
+        let itemsPresupuestoActual = [];
+        let clienteSeleccionado = null;
+
+        // --- INICIALIZACIÓN DE LA APP ---
+        window.onload = function() {
+            if (localStorage.getItem('sistema_gestion_db')) {
+                DB = JSON.parse(localStorage.getItem('sistema_gestion_db'));
+            } else {
+                localStorage.setItem('sistema_gestion_db', JSON.stringify(DB));
+            }
+            renderClientes();
+            renderInventario();
+            updateBudgetCompanyDetails();
+        };
+
+        function syncStorage() {
+            localStorage.setItem('sistema_gestion_db', JSON.stringify(DB));
+        }
+
+        // --- CAMBIO DE VISTAS ---
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function toggleConfig(show) {
+            const modal = document.getElementById('configModal');
+            if(show) {
+                // Rellenar formulario con datos de la empresa guardados
+                document.getElementById('empNit').value = DB.empresa.nit || '';
+                document.getElementById('empNombre').value = DB.empresa.nombre || '';
+                document.getElementById('empDir').value = DB.empresa.dir || '';
+                document.getElementById('empPostal').value = DB.empresa.postal || '';
+                document.getElementById('empCiudad').value = DB.empresa.ciudad || '';
+                document.getElementById('empTel').value = DB.empresa.tel || '';
+                document.getElementById('empEmail').value = DB.empresa.email || '';
+                document.getElementById('empNotas').value = DB.empresa.notas || '';
+                
+                if (DB.empresa.logo) {
+                    const preview = document.getElementById('imgPreview');
+                    preview.src = DB.empresa.logo;
+                    preview.style.display = 'block';
+                }
+                modal.classList.add('active');
+            } else {
+                modal.classList.remove('active');
+            }
+        }
+
+        // --- PROCESAMIENTO DEL LOGO (Base64) ---
+        function processLogo(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    DB.empresa.logo = e.target.result;
+                    const preview = document.getElementById('imgPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- GUARDAR CONFIGURACIÓN ---
+        function saveConfig(e) {
+            e.preventDefault();
+            DB.empresa.nit = document.getElementById('empNit').value;
+            DB.empresa.nombre = document.getElementById('empNombre').value;
+            DB.empresa.dir = document.getElementById('empDir').value;
+            DB.empresa.postal = document.getElementById('empPostal').value;
+            DB.empresa.ciudad = document.getElementById('empCiudad').value;
+            DB.empresa.tel = document.getElementById('empTel').value;
+            DB.empresa.email = document.getElementById('empEmail').value;
+            DB.empresa.notes = document.getElementById('empNotas').value; // Resguardo de variable limpia
+            DB.empresa.notas = document.getElementById('empNotas').value;
+
+            syncStorage();
+            updateBudgetCompanyDetails();
+            toggleConfig(false);
+            alert("Datos empresariales actualizados con éxito.");
+        }
+
+        function updateBudgetCompanyDetails() {
+            document.getElementById('lblEmpresaNombre').innerText = DB.empresa.nombre || 'Mi Empresa';
+            document.getElementById('lblEmpresaNit').innerText = `NIT: ${DB.empresa.nit || '-'}`;
+            document.getElementById('lblEmpresaContacto').innerText = `${DB.empresa.ciudad || '-'} | Tel: ${DB.empresa.tel || '-'} | ${DB.empresa.email || '-'}`;
+            
+            const logoImg = document.getElementById('docEmpresaLogo');
+            if (DB.empresa.logo) {
+                logoImg.src = DB.empresa.logo;
+                logoImg.style.display = 'block';
+            } else {
+                logoImg.style.display = 'none';
+            }
+
+            document.getElementById('valNotas').innerHTML = `<strong>Términos, Condiciones y Garantías:</strong><br>${DB.empresa.notas || 'Sin observaciones.'}`;
+        }
+
+        // --- CONTROL DE CLIENTES ---
+        function addCliente(e) {
+            e.preventDefault();
+            const nuevo = {
+                nit: document.getElementById('cliNit').value,
+                nombre: document.getElementById('cliNombre').value,
+                dir: document.getElementById('cliDir').value,
+                postal: document.getElementById('cliPostal').value,
+                ciudad: document.getElementById('cliCiudad').value,
+                tel: document.getElementById('cliTel').value,
+                email: document.getElementById('cliEmail').value
+            };
+            DB.clientes.push(nuevo);
+            syncStorage();
+            renderClientes();
+            e.target.reset();
+        }
+
+        function renderClientes() {
+            const tbody = document.querySelector('#tableClientes tbody');
+            tbody.innerHTML = '';
+            DB.clientes.forEach(c => {
+                tbody.innerHTML += `<tr>
+                    <td>${c.nit}</td>
+                    <td>${c.nombre}</td>
+                    <td>${c.ciudad}</td>
+                    <td>${c.tel}</td>
+                    <td>${c.email}</td>
+                </tr>`;
+            });
+        }
+
+        // --- CONTROL DE INVENTARIO ---
+        function addInventario(e) {
+            e.preventDefault();
+            const nuevo = {
+                ean: document.getElementById('invEan').value,
+                nombre: document.getElementById('invNombre').value,
+                precio: parseFloat(document.getElementById('invPrecio').value)
+            };
+            DB.inventario.push(nuevo);
+            syncStorage();
+            renderInventario();
+            e.target.reset();
+        }
+
+        function renderInventario() {
+            const tbody = document.querySelector('#tableInventario tbody');
+            tbody.innerHTML = '';
+            DB.inventario.forEach(i => {
+                tbody.innerHTML += `<tr>
+                    <td><code>${i.ean}</code></td>
+                    <td>${i.nombre}</td>
+                    <td>$${i.precio.toFixed(2)}</td>
+                </tr>`;
+            });
+        }
+
+        // --- BUSCADORES INTERACTIVOS (LIVE SEARCH) ---
+        function liveSearchCliente(val) {
+            const resBox = document.getElementById('resCliente');
+            if(!val) { resBox.style.display = 'none'; return; }
+            
+            const filtrados = DB.clientes.filter(c => 
+                c.nombre.toLowerCase().includes(val.toLowerCase()) || 
+                c.nit.includes(val)
+            );
+
+            if(filtrados.length > 0) {
+                resBox.innerHTML = filtrados.map(c => `
+                    <div class="search-item" onclick="selectCliente('${c.nit}')">
+                        <strong>${c.nombre}</strong> <small>(NIT: ${c.nit})</small>
+                    </div>
+                `).join('');
+                resBox.style.display = 'block';
+            } else {
+                resBox.innerHTML = '<div class="search-item">Ningún cliente coincide</div>';
+                resBox.style.display = 'block';
+            }
+        }
+
+        function selectCliente(nit) {
+            const cliente = DB.clientes.find(c => c.nit === nit);
+            if(cliente) {
+                clienteSeleccionado = cliente;
+                document.getElementById('pDocCliNombre').innerText = cliente.nombre;
+                document.getElementById('pDocCliNit').innerText = cliente.nit;
+                document.getElementById('pDocCliUbi').innerText = `${cliente.dir || '-'}, ${cliente.ciudad || '-'}`;
+                document.getElementById('pDocCliContacto').innerText = `Tel: ${cliente.tel || '-'} | Email: ${cliente.email || '-'}`;
+            }
+            document.getElementById('searchCliente').value = '';
+            document.getElementById('resCliente').style.display = 'none';
+        }
+
+        function liveSearchArticulo(val) {
+            const resBox = document.getElementById('resArticulo');
+            if(!val) { resBox.style.display = 'none'; return; }
+
+            const filtrados = DB.inventario.filter(i => 
+                i.nombre.toLowerCase().includes(val.toLowerCase()) || 
+                i.ean.includes(val)
+            );
+
+            if(filtrados.length > 0) {
+                resBox.innerHTML = filtrados.map(i => `
+                    <div class="search-item" onclick="selectArticulo('${i.ean}')">
+                        <strong>${i.nombre}</strong> <small>(EAN: ${i.ean})</small> — $${i.precio.toFixed(2)}
+                    </div>
+                `).join('');
+                resBox.style.display = 'block';
+            } else {
+                resBox.innerHTML = '<div class="search-item">Ningún artículo en inventario</div>';
+                resBox.style.display = 'block';
+            }
+        }
+
+        function selectArticulo(ean) {
+            const articulo = DB.inventario.find(i => i.ean === ean);
+            if(articulo) {
+                itemsPresupuestoActual.push({...articulo});
+                renderItemsPresupuesto();
+                calcularCifras();
+            }
+            document.getElementById('searchArticulo').value = '';
+            document.getElementById('resArticulo').style.display = 'none';
+        }
+
+        // --- CÁLCULOS DEL PRESUPUESTO ---
+        function renderItemsPresupuesto() {
+            const tbody = document.querySelector('#tableItemsPresupuesto tbody');
+            tbody.innerHTML = '';
+            itemsPresupuestoActual.forEach((item, index) => {
+                tbody.innerHTML += `<tr>
+                    <td><code>${item.ean}</code></td>
+                    <td>${item.nombre}</td>
+                    <td>$${item.precio.toFixed(2)}</td>
+                    <td><button class="btn btn-danger" style="padding: 5px 10px;" onclick="removeItemPresupuesto(${index})">Eliminar</button></td>
+                </tr>`;
+            });
+        }
+
+        function removeItemPresupuesto(index) {
+            itemsPresupuestoActual.splice(index, 1);
+            renderItemsPresupuesto();
+            calcularCifras();
+        }
+
+        function calcularCifras() {
+            const subtotal = itemsPresupuestoActual.reduce((acc, el) => acc + el.precio, 0);
+            const iva = subtotal * 0.19;
+            const total = subtotal + iva;
+
+            document.getElementById('valSubtotal').innerText = subtotal.toFixed(2);
+            document.getElementById('valIva').innerText = iva.toFixed(2);
+            document.getElementById('valTotal').innerText = total.toFixed(2);
+        }
+
+        // Ocultar listas flotantes al hacer clic fuera de ellas
+        document.addEventListener('click', function(e) {
+            if(!e.target.closest('#searchCliente')) document.getElementById('resCliente').style.display = 'none';
+            if(!e.target.closest('#searchArticulo')) document.getElementById('resArticulo').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
